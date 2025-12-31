@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Riyal Coin Factory - Real Token Creation</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #9945FF;
+            --secondary: #14F195;
+            --dark: #0a0e17;
+            --light: #ffffff;
+            --gold: #FFD700;
+            --card-bg: rgba(26, 31, 46, 0.9);
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0e17 0%, #1a1f2e 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .logo-header {
+            background: rgba(10, 14, 23, 0.95);
+            border-bottom: 3px solid var(--gold);
+            padding: 1rem 0;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, var(--gold), #FFA500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #000;
+            font-weight: bold;
+        }
+        
+        .logo-text h2 {
+            color: var(--gold);
+            margin: 0;
+        }
+        
+        .logo-text .subtitle {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(45deg, var(--gold), #FFA500);
+            border: none;
+            color: #000;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), #6c1de9);
+            border: none;
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+        
+        .btn-success {
+            background: linear-gradient(45deg, var(--secondary), #0fd67a);
+            border: none;
+            color: #000;
+            font-weight: 600;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--gold), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .wallet-address {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+        
+        .token-card {
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .token-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            min-width: 300px;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+        }
+        
+        /* Form Controls */
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 15px;
+        }
+        
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(153, 69, 255, 0.2);
+        }
+        
+        /* Nav Tabs */
+        .nav-tabs {
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-tabs .nav-link {
+            color: rgba(255, 255, 255, 0.6);
+            border: none;
+            padding: 10px 20px;
+            font-weight: 500;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--secondary);
+            background: transparent;
+            border-bottom: 3px solid var(--secondary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="logo-header">
+        <div class="container">
+            <div class="logo-container">
+                <div class="logo-icon">DCR</div>
+                <div class="logo-text">
+                    <h2>DIGITAL RIYAL COIN FACTORY</h2>
+                    <div class="subtitle">REAL SOLANA DEVNET TOKEN CREATION</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container py-4">
+        <!-- Stats -->
+        <div class="row mb-4">
+            <div class="col-md-3 col-6">
+                <div class="glass-card stat-card">
+                    <div class="stat-number" id="solBalance">0.00</div>
+                    <p class="text-muted mb-0">SOL Balance</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card stat-card">
+                    <div class="stat-number" id="tokenCount">0</div>
+                    <p class="text-muted mb-0">Tokens Created</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card stat-card">
+                    <div class="stat-number" id="airdropCount">0</div>
+                    <p class="text-muted mb-0">Airdrops Sent</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card stat-card">
+                    <div class="stat-number" id="networkStatus">Devnet</div>
+                    <p class="text-muted mb-0">Network</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Connection -->
+        <div class="glass-card mb-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h4><i class="fas fa-wallet me-2"></i>Wallet Connection</h4>
+                    <p class="text-muted mb-0">Connect wallet to create real tokens on Solana Devnet</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <button class="btn btn-gold me-2" onclick="connectPhantom()" id="phantomBtn">
+                        <i class="fas fa-ghost me-2"></i>Phantom
+                    </button>
+                    <button class="btn btn-primary" onclick="connectSolflare()" id="solflareBtn">
+                        <i class="fas fa-fire me-2"></i>Solflare
+                    </button>
+                </div>
+            </div>
+            
+            <div id="walletInfo" style="display: none;" class="mt-3">
+                <div class="alert alert-success">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>Connected:</strong>
+                            <span class="wallet-address ms-2" id="walletAddress">Loading...</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-light me-2" onclick="copyWalletAddress()">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="disconnectWallet()">
+                                <i class="fas fa-sign-out-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Tabs -->
+        <div class="glass-card">
+            <ul class="nav nav-tabs mb-4" id="mainTabs">
+                <li class="nav-item">
+                    <button class="nav-link active" onclick="showTab('create')">
+                        <i class="fas fa-plus-circle me-2"></i>Create Token
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showTab('tokens')">
+                        <i class="fas fa-coins me-2"></i>My Tokens
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showTab('airdrop')">
+                        <i class="fas fa-gift me-2"></i>Airdrop
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button class="nav-link" onclick="showTab('manage')">
+                        <i class="fas fa-cog me-2"></i>Manage
+                    </button>
+                </li>
+            </ul>
+
+            <!-- Tab Content -->
+            <div id="tabContent">
+                <!-- Create Token Tab -->
+                <div id="tabCreate">
+                    <h4>Create Real Solana Token</h4>
+                    <p class="text-muted mb-4">Create your Digital Riyal token on Solana Devnet</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Token Name *</label>
+                                <input type="text" class="form-control" id="tokenName" 
+                                       value="Digital Riyal Coin" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Token Symbol *</label>
+                                <input type="text" class="form-control" id="tokenSymbol" 
+                                       value="DCR" maxlength="10" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control" id="tokenDescription" rows="2">
+Official Digital Riyal Coin - Ecosystem Token on Solana
+                        </textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Total Supply *</label>
+                                <input type="number" class="form-control" id="totalSupply" 
+                                       value="1000000000" required>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Decimals *</label>
+                                <select class="form-select" id="decimals">
+                                    <option value="6">6</option>
+                                    <option value="9" selected>9 (Recommended)</option>
+                                    <option value="18">18</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Initial Distribution</label>
+                                <input type="number" class="form-control" id="initialDist" 
+                                       value="1000000">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" id="mintAuthority" checked>
+                            <label class="form-check-label">
+                                Enable Mint Authority (Can mint more tokens later)
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="freezeAuthority" checked>
+                            <label class="form-check-label">
+                                Enable Freeze Authority (Can freeze token accounts)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Real Transaction:</strong> This will create a REAL token on Solana Devnet.
+                        Requires ~0.02 SOL fee. Make sure you have SOL balance.
+                        <a href="javascript:void(0)" onclick="openFaucet()" class="alert-link">
+                            <i class="fas fa-faucet ms-2 me-1"></i>Get Test SOL
+                        </a>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button class="btn btn-gold btn-lg" onclick="createRealToken()" id="createBtn">
+                            <i class="fas fa-bolt me-2"></i>CREATE REAL TOKEN ON SOLANA
+                        </button>
+                    </div>
+                </div>
+
+                <!-- My Tokens Tab -->
+                <div id="tabTokens" style="display: none;">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h4>My Created Tokens</h4>
+                            <p class="text-muted mb-0">Real tokens on Solana blockchain</p>
+                        </div>
+                        <button class="btn btn-primary" onclick="loadMyTokens()">
+                            <i class="fas fa-sync-alt me-2"></i>Refresh
+                        </button>
+                    </div>
+                    
+                    <div class="row" id="tokensList">
+                        <div class="col-12 text-center py-5">
+                            <i class="fas fa-coins fa-3x text-muted mb-3"></i>
+                            <h5>No tokens created yet</h5>
+                            <p class="text-muted">Create your first token to get started</p>
+                            <button class="btn btn-primary" onclick="showTab('create')">
+                                Create First Token
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Airdrop Tab -->
+                <div id="tabAirdrop" style="display: none;">
+                    <h4>Airdrop Tokens</h4>
+                    <p class="text-muted mb-4">Send tokens to other wallets</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="glass-card">
+                                <h5><i class="fas fa-paper-plane me-2"></i>Send Tokens</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Recipient Wallet Address</label>
+                                    <input type="text" class="form-control" id="recipientAddress" 
+                                           placeholder="Enter Solana address">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Token</label>
+                                    <select class="form-select" id="airdropToken">
+                                        <option value="">Select token</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Amount</label>
+                                    <input type="number" class="form-control" id="airdropAmount" value="1000">
+                                </div>
+                                <button class="btn btn-success w-100" onclick="sendRealAirdrop()">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Tokens
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card">
+                                <h5><i class="fas fa-history me-2"></i>Airdrop History</h5>
+                                <div class="table-responsive">
+                                    <table class="table table-dark table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Token</th>
+                                                <th>To</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="airdropHistory">
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted py-3">
+                                                    No airdrops yet
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage Tab -->
+                <div id="tabManage" style="display: none;">
+                    <h4>Token Management</h4>
+                    <p class="text-muted mb-4">Advanced token operations</p>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="glass-card">
+                                <h5><i class="fas fa-fire me-2"></i>Burn Tokens</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Select Token</label>
+                                    <select class="form-select" id="burnToken">
+                                        <option value="">Select token</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Amount to Burn</label>
+                                    <input type="number" class="form-control" id="burnAmount" value="1000">
+                                </div>
+                                <button class="btn btn-danger w-100" onclick="burnTokens()">
+                                    <i class="fas fa-fire me-2"></i>Burn Tokens
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="glass-card">
+                                <h5><i class="fas fa-snowflake me-2"></i>Freeze Account</h5>
+                                <div class="mb-3">
+                                    <label class="form-label">Token Address</label>
+                                    <input type="text" class="form-control" id="freezeToken" 
+                                           placeholder="Token mint address">
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label">Account to Freeze</label>
+                                    <input type="text" class="form-control" id="freezeAccount" 
+                                           placeholder="Wallet address to freeze">
+                                </div>
+                                <button class="btn btn-info w-100" onclick="freezeAccount()">
+                                    <i class="fas fa-snowflake me-2"></i>Freeze Account
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="text-center mt-5 py-4 text-muted">
+            <p>Digital Riyal Coin Factory - Real Solana Token Creation</p>
+            <small>Powered by Solana Devnet | All transactions are real and on-chain</small>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/@solana/web3.js@1.87.6/lib/index.iife.min.js"></script>
+    <script src="https://unpkg.com/@solana/spl-token@0.3.9/lib/index.iife.js"></script>
+    
+    <script>
+        // ========== GLOBAL VARIABLES ==========
+        const solanaWeb3 = window.solanaWeb3;
+        const splToken = window.splToken;
+        let connection = null;
+        let wallet = null;
+        let walletPublicKey = null;
+        let tokens = [];
+        let airdrops = [];
+        
+        // Backend API URL (Change this to your backend URL)
+        const API_URL = 'http://localhost:3000'; // Local server
+        // For live deployment: const API_URL = 'https://your-backend.herokuapp.com';
+        
+        // ========== INITIALIZATION ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            initApp();
+        });
+        
+        async function initApp() {
+            try {
+                // Connect to Solana Devnet
+                connection = new solanaWeb3.Connection('https://api.devnet.solana.com');
+                
+                // Load saved data
+                tokens = JSON.parse(localStorage.getItem('drTokens') || '[]');
+                airdrops = JSON.parse(localStorage.getItem('drAirdrops') || '[]');
+                
+                updateStats();
+                updateTokenDropdowns();
+                loadAirdropHistory();
+                
+                showNotification('✅ Digital Riyal Factory Ready! Connect wallet to start.', 'success');
+                
+            } catch (error) {
+                console.error('Init error:', error);
+                showNotification('Error initializing app', 'error');
+            }
+        }
+        
+        // ========== WALLET CONNECTION ==========
+        async function connectPhantom() {
+            try {
+                if (!window.solana?.isPhantom) {
+                    window.open('https://phantom.app', '_blank');
+                    showNotification('Install Phantom wallet first', 'warning');
+                    return;
+                }
+                
+                const response = await window.solana.connect();
+                walletPublicKey = response.publicKey;
+                wallet = walletPublicKey.toString();
+                
+                showWalletInfo();
+                showNotification('✅ Phantom connected!', 'success');
+                updateBalance();
+                
+            } catch (error) {
+                console.error('Phantom error:', error);
+                showNotification('Failed to connect Phantom', 'error');
+            }
+        }
+        
+        async function connectSolflare() {
+            try {
+                if (!window.solflare) {
+                    window.open('https://solflare.com', '_blank');
+                    showNotification('Install Solflare first', 'warning');
+                    return;
+                }
+                
+                await window.solflare.connect();
+                walletPublicKey = window.solflare.publicKey;
+                wallet = walletPublicKey.toString();
+                
+                showWalletInfo();
+                showNotification('✅ Solflare connected!', 'success');
+                updateBalance();
+                
+            } catch (error) {
+                console.error('Solflare error:', error);
+                showNotification('Failed to connect Solflare', 'error');
+            }
+        }
+        
+        function showWalletInfo() {
+            const shortAddr = wallet.slice(0, 8) + '...' + wallet.slice(-4);
+            document.getElementById('walletInfo').style.display = 'block';
+            document.getElementById('walletAddress').textContent = shortAddr;
+            document.getElementById('walletAddress').title = wallet;
+        }
+        
+        function disconnectWallet() {
+            wallet = null;
+            walletPublicKey = null;
+            document.getElementById('walletInfo').style.display = 'none';
+            showNotification('Wallet disconnected', 'info');
+        }
+        
+        function copyWalletAddress() {
+            navigator.clipboard.writeText(wallet);
+            showNotification('Wallet address copied!', 'success');
+        }
+        
+        // ========== REAL TOKEN CREATION (Backend API) ==========
+        async function createRealToken() {
+            if (!wallet) {
+                showNotification('Please connect wallet first', 'warning');
+                return;
+            }
+            
+            const name = document.getElementById('tokenName').value.trim();
+            const symbol = document.getElementById('tokenSymbol').value.trim().toUpperCase();
+            const supply = document.getElementById('totalSupply').value;
+            const decimals = parseInt(document.getElementById('decimals').value);
+            const description = document.getElementById('tokenDescription').value;
+            const initialDist = document.getElementById('initialDist').value || supply;
+            const mintAuthority = document.getElementById('mintAuthority').checked;
+            const freezeAuthority = document.getElementById('freezeAuthority').checked;
+            
+            if (!name || !symbol || !supply) {
+                showNotification('Please fill required fields', 'error');
+                return;
+            }
+            
+            // Check balance
+            const balance = await connection.getBalance(walletPublicKey);
+            const solBalance = balance / solanaWeb3.LAMPORTS_PER_SOL;
+            
+            if (solBalance < 0.05) {
+                showNotification(`Need more SOL! Balance: ${solBalance.toFixed(4)} SOL (Need 0.05+ SOL)`, 'error');
+                openFaucet();
+                return;
+            }
+            
+            // Show loading
+            const btn = document.getElementById('createBtn');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Creating Token on Solana...';
+            btn.disabled = true;
+            
+            try {
+                // Call backend API
+                const response = await fetch(`${API_URL}/api/create-token`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        name,
+                        symbol,
+                        supply,
+                        decimals,
+                        description,
+                        initialDist,
+                        mintAuthority,
+                        freezeAuthority,
+                        creatorWallet: wallet,
+                        network: 'devnet'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Save token locally
+                    const newToken = {
+                        id: 'DCR_' + Date.now(),
+                        name,
+                        symbol,
+                        address: result.tokenAddress,
+                        supply,
+                        decimals,
+                        description,
+                        created: new Date().toISOString(),
+                        creator: wallet,
+                        transaction: result.signature,
+                        mintable: mintAuthority,
+                        freezable: freezeAuthority
+                    };
+                    
+                    tokens.push(newToken);
+                    localStorage.setItem('drTokens', JSON.stringify(tokens));
+                    
+                    // Update UI
+                    updateStats();
+                    updateTokenDropdowns();
+                    showTab('tokens');
+                    
+                    showNotification(`🎉 REAL TOKEN CREATED! "${symbol}" on Solana Devnet`, 'success');
+                    
+                    // Show success details
+                    setTimeout(() => {
+                        alert(`✅ REAL TOKEN CREATION SUCCESS!\n\n` +
+                              `Token: ${symbol} (${name})\n` +
+                              `Address: ${result.tokenAddress}\n` +
+                              `Supply: ${supply}\n` +
+                              `Transaction: ${result.signature}\n\n` +
+                              `View on Solana Explorer:\n` +
+                              `https://explorer.solana.com/tx/${result.signature}?cluster=devnet`);
+                    }, 1000);
+                    
+                } else {
+                    throw new Error(result.error || 'Token creation failed');
+                }
+                
+            } catch (error) {
+                console.error('Token creation error:', error);
+                showNotification(`Error: ${error.message}`, 'error');
+                
+                // Fallback: Create simulated token if backend fails
+                if (confirm('Backend not available. Create simulated token for testing?')) {
+                    createSimulatedToken(name, symbol, supply, decimals);
+                }
+                
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        function createSimulatedToken(name, symbol, supply, decimals) {
+            const mockToken = {
+                id: 'SIM_' + Date.now(),
+                name,
+                symbol,
+                address: 'SIM_' + Math.random().toString(36).substring(2, 15),
+                supply,
+                decimals,
+                created: new Date().toISOString(),
+                creator: wallet,
+                transaction: 'simulated_' + Date.now()
+            };
+            
+            tokens.push(mockToken);
+            localStorage.setItem('drTokens', JSON.stringify(tokens));
+            updateStats();
+            updateTokenDropdowns();
+            showTab('tokens');
+            
+            showNotification(`Simulated token "${symbol}" created`, 'info');
+        }
+        
+        // ========== REAL AIRDROP ==========
+        async function sendRealAirdrop() {
+            if (!wallet) {
+                showNotification('Connect wallet first', 'warning');
+                return;
+            }
+            
+            const recipient = document.getElementById('recipientAddress').value.trim();
+            const tokenSymbol = document.getElementById('airdropToken').value;
+            const amount = document.getElementById('airdropAmount').value;
+            
+            if (!recipient || !tokenSymbol || !amount) {
+                showNotification('Please fill all fields', 'error');
+                return;
+            }
+            
+            try {
+                // Validate Solana address
+                new solanaWeb3.PublicKey(recipient);
+                
+                const token = tokens.find(t => t.symbol === tokenSymbol);
+                if (!token) {
+                    showNotification('Token not found', 'error');
+                    return;
+                }
+                
+                // Call backend API for airdrop
+                const response = await fetch(`${API_URL}/api/airdrop`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        tokenAddress: token.address,
+                        recipientWallet: recipient,
+                        amount: amount,
+                        senderWallet: wallet,
+                        network: 'devnet'
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    // Save airdrop record
+                    const airdrop = {
+                        id: Date.now(),
+                        token: tokenSymbol,
+                        wallet: recipient,
+                        amount: amount,
+                        date: new Date().toISOString(),
+                        status: 'success',
+                        signature: result.signature
+                    };
+                    
+                    airdrops.push(airdrop);
+                    localStorage.setItem('drAirdrops', JSON.stringify(airdrops));
+                    
+                    // Update UI
+                    updateStats();
+                    loadAirdropHistory();
+                    document.getElementById('recipientAddress').value = '';
+                    
+                    showNotification(`✅ Airdropped ${amount} ${tokenSymbol}!`, 'success');
+                    
+                } else {
+                    throw new Error(result.error || 'Airdrop failed');
+                }
+                
+            } catch (error) {
+                console.error('Airdrop error:', error);
+                showNotification(`Airdrop failed: ${error.message}`, 'error');
+            }
+        }
+        
+        // ========== TOKEN MANAGEMENT ==========
+        async function burnTokens() {
+            showNotification('Burn tokens functionality requires backend setup', 'info');
+        }
+        
+        async function freezeAccount() {
+            showNotification('Freeze account functionality requires backend setup', 'info');
+        }
+        
+        async function loadMyTokens() {
+            const container = document.getElementById('tokensList');
+            
+            if (tokens.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12 text-center py-5">
+                        <i class="fas fa-coins fa-3x text-muted mb-3"></i>
+                        <h5>No tokens created yet</h5>
+                        <p class="text-muted">Create your first token to get started</p>
+                        <button class="btn btn-primary" onclick="showTab('create')">
+                            Create First Token
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            let html = '';
+            tokens.forEach(token => {
+                const isReal = !token.address.startsWith('SIM_');
+                const badgeClass = isReal ? 'bg-success' : 'bg-warning';
+                const badgeText = isReal ? 'Real' : 'Simulated';
+                
+                html += `
+                    <div class="col-md-6 mb-3">
+                        <div class="glass-card token-card">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <h5 class="mb-1">${token.symbol}</h5>
+                                    <p class="text-muted mb-0 small">${token.name}</p>
+                                </div>
+                                <span class="badge ${badgeClass}">${badgeText}</span>
+                            </div>
+                            <div class="mb-2">
+                                <small class="text-muted">Address:</small>
+                                <div class="wallet-address small mt-1">${token.address}</div>
+                            </div>
+                            <div class="row">
+                                <div class="col-6">
+                                    <small class="text-muted">Supply:</small>
+                                    <p class="mb-0">${parseInt(token.supply).toLocaleString()}</p>
+                                </div>
+                                <div class="col-6">
+                                    <small class="text-muted">Decimals:</small>
+                                    <p class="mb-0">${token.decimals}</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-sm btn-outline-light w-100" onclick="viewOnExplorer('${token.transaction}')">
+                                    <i class="fas fa-external-link-alt me-1"></i>View Transaction
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+        }
+        
+        // ========== UTILITY FUNCTIONS ==========
+        function showTab(tabName) {
+            // Hide all tabs
+            ['create', 'tokens', 'airdrop', 'manage'].forEach(tab => {
+                document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'none';
+            });
+            
+            // Remove active class
+            document.querySelectorAll('#mainTabs .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById('tab' + tab.charAt(0).toUpperCase() + tab.slice(1)).style.display = 'block';
+            
+            // Add active class
+            event.target.classList.add('active');
+            
+            // Load data if needed
+            if (tabName === 'tokens') {
+                loadMyTokens();
+            }
+        }
+        
+        async function updateBalance() {
+            if (!walletPublicKey) return;
+            
+            try {
+                const balance = await connection.getBalance(walletPublicKey);
+                const solBalance = balance / solanaWeb3.LAMPORTS_PER_SOL;
+                document.getElementById('solBalance').textContent = solBalance.toFixed(4);
+            } catch (error) {
+                console.error('Balance error:', error);
+            }
+        }
+        
+        function updateStats() {
+            document.getElementById('tokenCount').textContent = tokens.length;
+            document.getElementById('airdropCount').textContent = airdrops.filter(a => a.status === 'success').length;
+        }
+        
+        function updateTokenDropdowns() {
+            const selects = ['airdropToken', 'burnToken'];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (select) {
+                    const currentValue = select.value;
+                    select.innerHTML = '<option value="">Select token</option>';
+                    
+                    tokens.forEach(token => {
+                        const option = document.createElement('option');
+                        option.value = token.symbol;
+                        option.textContent = `${token.symbol} - ${token.name}`;
+                        select.appendChild(option);
+                    });
+                    
+                    if (currentValue && tokens.some(t => t.symbol === currentValue)) {
+                        select.value = currentValue;
+                    }
+                }
+            });
+        }
+        
+        function loadAirdropHistory() {
+            const tbody = document.getElementById('airdropHistory');
+            
+            if (airdrops.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            No airdrops yet
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            let html = '';
+            airdrops.slice().reverse().forEach(airdrop => {
+                const statusClass = airdrop.status === 'success' ? 'text-success' : 'text-danger';
+                const statusIcon = airdrop.status === 'success' ? 'fa-check-circle' : 'fa-times-circle';
+                
+                html += `
+                    <tr>
+                        <td>${new Date(airdrop.date).toLocaleDateString()}</td>
+                        <td>${airdrop.token}</td>
+                        <td><small>${airdrop.wallet.slice(0, 6)}...${airdrop.wallet.slice(-4)}</small></td>
+                        <td>${airdrop.amount}</td>
+                        <td><i class="fas ${statusIcon} ${statusClass}"></i> ${airdrop.status}</td>
+                    </tr>
+                `;
+            });
+            
+            tbody.innerHTML = html;
+        }
+        
+        function viewOnExplorer(signature) {
+            if (signature && !signature.startsWith('simulated_')) {
+                window.open(`https://explorer.solana.com/tx/${signature}?cluster=devnet`, '_blank');
+            } else {
+                showNotification('This is a simulated transaction', 'info');
+            }
+        }
+        
+        function openFaucet() {
+            if (wallet) {
+                if (confirm(`Copy your wallet address to clipboard?\n\n${wallet}`)) {
+                    navigator.clipboard.writeText(wallet);
+                    showNotification('Wallet address copied! Paste on faucet website', 'success');
+                }
+            }
+            
+            window.open('https://solfaucet.com', '_blank');
+        }
+        
+        function showNotification(message, type = 'info') {
+            const alertClass = {
+                'success': 'alert-success',
+                'error': 'alert-danger',
+                'warning': 'alert-warning',
+                'info': 'alert-info'
+            }[type] || 'alert-info';
+            
+            const icon = {
+                'success': 'fa-check-circle',
+                'error': 'fa-exclamation-circle',
+                'warning': 'fa-exclamation-triangle',
+                'info': 'fa-info-circle'
+            }[type] || 'fa-info-circle';
+            
+            // Remove existing
+            document.querySelectorAll('.notification').forEach(el => el.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification alert ${alertClass}`;
+            notification.innerHTML = `
+                <i class="fas ${icon} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentElement) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
